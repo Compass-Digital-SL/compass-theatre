@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NOIRÉ CINEMA · Every story deserves the big screen</title>
+  <meta name="description" content="NOIRÉ CINEMA is a fictional premium picture house concept by Compass Digital: cinematic scrollytelling and a working demo ticket-booking journey with interactive seat selection.">
+  <meta name="theme-color" content="#08080A">
+  <meta property="og:title" content="NOIRÉ CINEMA · Every story deserves the big screen">
+  <meta property="og:description" content="A fictional cinema concept with a working demo booking journey: showtimes, tickets, seat map and a digital stub. All films and schedules are demo data.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Antonio:wght@200;300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="preload" as="image" href="assets/img/hero-1400.webp" imagesrcset="assets/img/hero-1400.webp 1400w, assets/img/hero-2400.webp 2400w" imagesizes="100vw" media="(min-width: 701px)">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script>(function(){var d=document.documentElement;d.classList.replace("no-js","js");var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm){d.classList.add("no-motion")}else{d.classList.add("motion");try{if(!sessionStorage.getItem("noire.leader"))d.classList.add("has-leader")}catch(e){}}setTimeout(function(){if(!window.__noire){d.classList.remove("motion","has-leader");d.classList.add("no-motion")}},5000)})();</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Film-leader intro (first visit per session, skipped for reduced motion) -->
+  <div class="leader" id="leader" aria-hidden="true">
+    <svg class="leader__dial" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="86" class="leader__ring"/>
+      <circle cx="100" cy="100" r="70" class="leader__ring leader__ring--in"/>
+      <circle cx="100" cy="100" r="78" class="leader__sweep"/>
+      <path d="M100 0V200M0 100H200" class="leader__cross"/>
+    </svg>
+    <span class="leader__num" data-n="3">3</span>
+    <button class="leader__skip" type="button" tabindex="-1">Skip intro</button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="NOIRÉ Cinema, back to top">
+      <span class="brand__word">NOIR<span class="brand__e">É</span></span>
+      <span class="brand__sub">Cinema</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#showing">Now Showing</a>
+      <a href="#premieres">Premieres</a>
+      <a href="#house">The House</a>
+      <a href="#discover">Find a Film</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="nav__tickets" type="button" data-open-tickets>My tickets <span class="nav__count" hidden>0</span></button>
+      <button class="btn btn--primary btn--sm" type="button" data-book>Book Tickets</button>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Open menu</span><i></i><i></i></button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="#showing"><span>01</span>Now Showing</a>
+      <a href="#premieres"><span>02</span>Premieres</a>
+      <a href="#house"><span>03</span>The House</a>
+      <a href="#discover"><span>04</span>Find a Film</a>
+      <button type="button" data-open-tickets><span>05</span>My demo tickets</button>
+    </nav>
+    <p class="menu__note">Fictional cinema · all films, venues and showtimes are demo data.</p>
+  </div>
+
+  <main id="main">
+    <!-- A · Opening titles -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/img/hero-portrait-1080.webp">
+          <img src="assets/img/hero-1400.webp" srcset="assets/img/hero-1400.webp 1400w, assets/img/hero-2400.webp 2400w" sizes="100vw" alt="An audience in a darkened auditorium, faces lit by the screen" fetchpriority="high" width="2400" height="1350">
+        </picture>
+        <div class="hero__beam" aria-hidden="true"></div>
+        <canvas class="hero__dust" aria-hidden="true"></canvas>
+      </div>
+      <div class="letterbox letterbox--top" aria-hidden="true"></div>
+      <div class="letterbox letterbox--bottom" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="eyebrow hero__eyebrow"><span class="bar"></span>NOIRÉ Cinema presents</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="line"><span>Every story</span></span>
+          <span class="line"><span>deserves the</span></span>
+          <span class="line"><span><em>big screen.</em></span></span>
+        </h1>
+        <p class="hero__lede">Three picture houses built for the dark. Choose your film, your time and your exact seat before the lights go down.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="#showing">Explore Now Showing</a>
+          <button class="btn btn--ghost" type="button" data-book>Book Tickets</button>
+        </div>
+      </div>
+      <div class="hero__tonight" aria-label="Next demo screenings">
+        <span class="hero__tonight-label">Tonight</span>
+        <div class="marquee"><div class="marquee__track" id="tonight"></div></div>
+      </div>
+      <p class="demo-tag">Fictional cinema · demo data</p>
+    </section>
+
+    <!-- B · Now showing -->
+    <section class="programme" id="showing" aria-labelledby="showing-title">
+      <header class="sec-head">
+        <span class="sec-num" aria-hidden="true">01</span>
+        <p class="eyebrow"><span class="bar"></span>Tonight's programme</p>
+        <h2 class="sec-title" id="showing-title">Now <em>showing</em></h2>
+        <p class="sec-lede">Six fictional features, scheduled across three demo picture houses. Every time you see here is generated demonstration data.</p>
+      </header>
+      <article class="feature" id="feature"></article>
+      <div class="bill" id="bill"></div>
+    </section>
+
+    <!-- C · Upcoming premieres -->
+    <section class="premieres" id="premieres" aria-labelledby="premieres-title">
+      <header class="sec-head sec-head--right">
+        <span class="sec-num" aria-hidden="true">02</span>
+        <p class="eyebrow"><span class="bar"></span>Coming attractions</p>
+        <h2 class="sec-title" id="premieres-title">Upcoming <em>premieres</em></h2>
+        <p class="sec-lede">Release dates below are fictional demo dates. Hover or focus a title to preview its teaser.</p>
+      </header>
+      <div class="prem-list" id="prem-list"></div>
+    </section>
+
+    <!-- D · The cinema experience -->
+    <section class="house" id="house" aria-labelledby="house-title">
+      <header class="sec-head">
+        <span class="sec-num" aria-hidden="true">03</span>
+        <p class="eyebrow"><span class="bar"></span>The cinema experience</p>
+        <h2 class="sec-title" id="house-title">The <em>house</em></h2>
+        <p class="sec-lede">How a NOIRÉ auditorium is imagined. This is a design concept for a fictional venue, not a description of real facilities.</p>
+      </header>
+      <div class="house__grid">
+        <div class="house__stage" aria-hidden="true">
+          <div class="house__frame">
+            <img class="is-active" src="assets/img/house-screen-1200.webp" alt="" loading="lazy" width="1200" height="1500">
+            <img src="assets/img/house-sound-1200.webp" alt="" loading="lazy" width="1200" height="1500">
+            <img src="assets/img/house-seats-1200.webp" alt="" loading="lazy" width="1200" height="1500">
+            <img src="assets/img/house-bar-1200.webp" alt="" loading="lazy" width="1200" height="1500">
+          </div>
+          <div class="house__counter"><span id="house-idx">01</span> / 04</div>
+        </div>
+        <div class="house__scenes">
+          <article class="scene" data-scene="0">
+            <figure class="scene__fig"><img src="assets/img/house-screen-600.webp" srcset="assets/img/house-screen-600.webp 600w, assets/img/house-screen-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 1px" alt="Rows of red seats facing a large, lit cinema screen" loading="lazy" width="1200" height="1500"></figure>
+            <p class="scene__kicker">I. The screen</p>
+            <h3 class="scene__title">Wall to wall. <em>Floor to ceiling.</em></h3>
+            <p>Each Grand auditorium is designed around a single idea: the picture should fill your field of vision. Curved screens, steep raked rows and no stray light, so the room disappears and the film is all that's left.</p>
+          </article>
+          <article class="scene" data-scene="1">
+            <figure class="scene__fig"><img src="assets/img/house-sound-600.webp" srcset="assets/img/house-sound-600.webp 600w, assets/img/house-sound-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 1px" alt="Close-up of a loudspeaker cone in low light" loading="lazy" width="1200" height="1500"></figure>
+            <p class="scene__kicker">II. The sound</p>
+            <h3 class="scene__title">Hear the <em>room breathe.</em></h3>
+            <p>Speakers line the walls and ceiling so sound can move around you: rain overhead, a train passing behind, a whisper just off your shoulder. Mixed to be felt, not only heard.</p>
+          </article>
+          <article class="scene" data-scene="2">
+            <figure class="scene__fig"><img src="assets/img/house-seats-600.webp" srcset="assets/img/house-seats-600.webp 600w, assets/img/house-seats-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 1px" alt="A single red cinema seat in a dark auditorium" loading="lazy" width="1200" height="1500"></figure>
+            <p class="scene__kicker">III. The seat</p>
+            <h3 class="scene__title">Classic, Prime <em>or Recliner.</em></h3>
+            <p>Three ways to sit. Classic rows, Prime seats in the centre sweet spot, and Recliner pairs at the back. Every seat is numbered on the map, so you choose exactly where you'll be before you arrive.</p>
+          </article>
+          <article class="scene" data-scene="3">
+            <figure class="scene__fig"><img src="assets/img/house-bar-600.webp" srcset="assets/img/house-bar-600.webp 600w, assets/img/house-bar-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 1px" alt="Popcorn scattered on a dark surface" loading="lazy" width="1200" height="1500"></figure>
+            <p class="scene__kicker">IV. The bar</p>
+            <h3 class="scene__title">Popcorn, <em>popped on the hour.</em></h3>
+            <p>Salted or burnt-sugar popcorn, small-batch sodas and a late bar for the last shows of the night. A menu imagined for the concept: nothing here can be ordered.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- E · Choose your next film -->
+    <section class="discover" id="discover" aria-labelledby="discover-title">
+      <header class="sec-head">
+        <span class="sec-num" aria-hidden="true">04</span>
+        <p class="eyebrow"><span class="bar"></span>Choose your next film</p>
+        <h2 class="sec-title" id="discover-title">Find a <em>film</em></h2>
+      </header>
+      <div class="filters" role="search">
+        <label class="search">
+          <span class="sr-only">Search films by title</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <input type="search" id="q" placeholder="Search by title, cast or director" autocomplete="off">
+        </label>
+        <div class="chips" id="genre-chips" role="group" aria-label="Filter by genre"></div>
+        <div class="seg" id="status-seg" role="group" aria-label="Filter by release status">
+          <button type="button" aria-pressed="true" data-status="all">All</button>
+          <button type="button" aria-pressed="false" data-status="showing">Now showing</button>
+          <button type="button" aria-pressed="false" data-status="upcoming">Coming soon</button>
+        </div>
+      </div>
+      <p class="results-count" id="results-count" aria-live="polite"></p>
+      <div class="results" id="results"></div>
+      <div class="empty" id="empty" hidden>
+        <p class="empty__title">Nothing on the programme matches that.</p>
+        <p>Try another genre or a shorter search.</p>
+        <button class="btn btn--ghost btn--sm" type="button" id="clear-filters">Clear filters</button>
+      </div>
+    </section>
+
+    <!-- F · The big-screen experience (pinned) -->
+    <section class="bigscreen" id="bigscreen" aria-labelledby="bigscreen-title">
+      <div class="bigscreen__sticky">
+        <div class="bigscreen__frame">
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/img/bigscreen-portrait-1080.webp">
+            <img src="assets/img/bigscreen-1400.webp" srcset="assets/img/bigscreen-1400.webp 1400w, assets/img/bigscreen-2400.webp 2400w" sizes="100vw" alt="A cinema screen glowing at the end of a dark auditorium" loading="lazy" width="2400" height="1350">
+          </picture>
+          <div class="bigscreen__glow" aria-hidden="true"></div>
+        </div>
+        <h2 class="sr-only" id="bigscreen-title">The big-screen experience</h2>
+        <ol class="bigscreen__lines">
+          <li>The lights <em>dim.</em></li>
+          <li>The room goes <em>quiet.</em></li>
+          <li>The story <em>begins.</em></li>
+        </ol>
+        <div class="bigscreen__marks" aria-hidden="true"><i></i><i></i></div>
+      </div>
+    </section>
+
+    <!-- G · Closing credits -->
+    <section class="finale" id="finale" aria-labelledby="finale-title">
+      <div class="finale__bg" aria-hidden="true">
+        <img src="assets/img/final-1400.webp" srcset="assets/img/final-1400.webp 1400w, assets/img/final-2400.webp 2400w" sizes="100vw" alt="" loading="lazy" width="2400" height="1350">
+      </div>
+      <div class="finale__roll" aria-hidden="true">
+        <dl>
+          <div><dt>Starring</dt><dd>You</dd></div>
+          <div><dt>Also starring</dt><dd>Whoever you bring</dd></div>
+          <div><dt>Seat</dt><dd>Row F, the sweet spot</dd></div>
+          <div><dt>Popcorn</dt><dd>Salted, still warm</dd></div>
+          <div><dt>Phones</dt><dd>Face down</dd></div>
+          <div><dt>Lights</dt><dd>Down</dd></div>
+        </dl>
+      </div>
+      <div class="finale__content">
+        <p class="eyebrow"><span class="bar"></span>House lights up</p>
+        <h2 class="finale__title" id="finale-title">Your seat is <em>waiting.</em></h2>
+        <p class="finale__lede">Pick a film, choose your row and walk in as the trailers end. (Demo booking: no real tickets or payments.)</p>
+        <div class="hero__ctas">
+          <button class="btn btn--primary" type="button" data-book>Book your seats</button>
+          <a class="btn btn--ghost" href="#discover">Browse all films</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <span class="brand__word">NOIR<span class="brand__e">É</span></span>
+      <p>Every story deserves the big screen.</p>
+    </div>
+    <div class="footer__note">
+      <p><strong>A fictional cinema.</strong> NOIRÉ Cinema, its venues, films, cast, schedules, prices and bookings are demonstration content created for a Compass Digital portfolio concept. No real seats are reserved, no payment is taken and no ticket is issued.</p>
+      <p>Real-time seat inventory, payment processing and ticket issuance would need a booking backend integrated with a cinema's ticketing system.</p>
+    </div>
+    <div class="footer__meta">
+      <p>Photography: Unsplash contributors (see CREDITS.md). Posters: original demo artwork.</p>
+      <p>A concept by Compass Digital</p>
+    </div>
+  </footer>
+
+  <!-- Bottom bar (mobile) -->
+  <div class="dock" id="dock"><button class="btn btn--primary" type="button" data-book>Book Tickets</button></div>
+
+  <!-- Film details drawer -->
+  <div class="drawer" id="film-drawer" role="dialog" aria-modal="true" aria-labelledby="fd-title" hidden data-lenis-prevent>
+    <div class="drawer__scrim" data-close></div>
+    <div class="drawer__panel" tabindex="-1">
+      <button class="icon-btn drawer__close" type="button" data-close aria-label="Close film details"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="drawer__body" id="fd-body"></div>
+    </div>
+  </div>
+
+  <!-- My demo tickets drawer -->
+  <div class="drawer" id="tickets-drawer" role="dialog" aria-modal="true" aria-labelledby="td-title" hidden data-lenis-prevent>
+    <div class="drawer__scrim" data-close></div>
+    <div class="drawer__panel" tabindex="-1">
+      <button class="icon-btn drawer__close" type="button" data-close aria-label="Close my tickets"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="drawer__body" id="td-body"></div>
+    </div>
+  </div>
+
+  <!-- Booking sheet -->
+  <div class="sheet" id="booking" role="dialog" aria-modal="true" aria-labelledby="bk-title" hidden data-lenis-prevent>
+    <div class="sheet__scrim" data-close></div>
+    <div class="sheet__panel">
+      <header class="sheet__head">
+        <div class="sheet__top">
+          <div class="sheet__film" id="bk-film"></div>
+          <h2 class="sr-only" id="bk-title">Book tickets (demo)</h2>
+          <button class="sheet__reset" type="button" id="bk-reset" hidden>Start over</button>
+          <span class="sheet__demo">Demo booking</span>
+          <button class="icon-btn" type="button" data-close aria-label="Close booking"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <ol class="steps" id="bk-steps" aria-label="Booking progress"></ol>
+        <div class="steps-m" id="bk-steps-m" aria-hidden="true"><span></span><i><b></b></i></div>
+      </header>
+      <div class="sheet__body" id="bk-body" tabindex="-1"></div>
+      <footer class="sheet__foot" id="bk-foot">
+        <div class="foot__sum" id="bk-sum"></div>
+        <div class="foot__right">
+          <p class="foot__hint" id="bk-hint" aria-live="polite"></p>
+          <div class="foot__actions">
+            <button class="btn btn--ghost" type="button" id="bk-back">Back</button>
+            <button class="btn btn--primary" type="button" id="bk-next">Continue</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Teaser player -->
+  <div class="teaser" id="teaser" role="dialog" aria-modal="true" aria-labelledby="tz-title" hidden>
+    <div class="teaser__inner">
+      <div class="teaser__head">
+        <h2 class="teaser__title" id="tz-title">Teaser</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close teaser"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="teaser__stage" id="tz-stage"></div>
+      <div class="teaser__controls">
+        <button class="icon-btn" type="button" id="tz-play" aria-label="Pause teaser"><svg viewBox="0 0 24 24" class="i-pause"><path d="M8 5v14M16 5v14"/></svg><svg viewBox="0 0 24 24" class="i-play"><path d="M7 5l12 7-12 7z"/></svg></button>
+        <button class="icon-btn" type="button" id="tz-restart" aria-label="Restart teaser"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg></button>
+        <label class="teaser__scrub"><span class="sr-only">Teaser position</span><input type="range" id="tz-scrub" min="0" max="1000" value="0"></label>
+        <span class="teaser__time" id="tz-time">0:00</span>
+      </div>
+      <p class="teaser__note">Teaser preview: a motion study built from the fictional film's demo artwork. Not real footage.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="announcer" aria-live="assertive"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="script.js?v=1" defer></script>
+</body>
+</html>
